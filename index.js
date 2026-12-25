@@ -37,3 +37,8 @@ function addTheAuditLog() {
   console.log("Audit log added for tracking user actions.");
   console.log("This helps in monitoring and improving user experience.");
 }
+
+function sendNotification() {
+  console.log("Notification sent to the user.");
+  console.log("This keeps the user informed about important updates and events.");
+}
