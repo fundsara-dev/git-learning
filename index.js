@@ -42,3 +42,20 @@ function sendNotification() {
   console.log("Notification sent to the user.");
   console.log("This keeps the user informed about important updates and events.");
 }
+function mainBranchFunction() {
+  console.log("This function is part of the main branch and serves as the entry point for the application.");
+  console.log("It initializes the user information and checks if the user is an adult.");
+  console.log("User Info:", getUserInfo());
+  console.log("Is Adult:", isAdult());
+  console.log("Movie Recommendation:", movieRecommendation());
+}
+
+function addTheAuditLog() {
+  console.log("Audit log added for tracking user actions.");
+  console.log("This helps in monitoring and improving user experience.");
+}
+
+function sendNotification() {
+  console.log("Notification sent to the user.");
+  console.log("This keeps the user informed about important updates and events.");
+}
