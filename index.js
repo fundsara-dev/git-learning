@@ -30,4 +30,5 @@ function movieRecommendation() {
 
 function newFeature() {
   console.log("This is a new feature that provides additional functionality.");
+  console.log("You can now get personalized recommendations based on your age and preferences.");
 }
