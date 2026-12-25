@@ -18,3 +18,11 @@ function newFn() {
   console.log("This is a new function with enhanceed capabilities.");
 }
 
+function movieRecommendation() {
+  if (age < 13) {
+    return "We recommend animated movies for you!";
+  } else if (age >= 13 && age < 18) {
+    return "You might enjoy teen dramas and adventure films.";
+  } else {
+    return "You can explore a wide range of genres, including action, comedy, and documentaries.";
+  }
