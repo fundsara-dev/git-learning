@@ -32,3 +32,11 @@ function newFeature() {
   console.log("This is a new feature that provides additional functionality.");
   console.log("You can now get personalized recommendations based on your age and preferences.");
 }
+
+function mainBranchFunction() {
+  console.log("This function is part of the main branch and serves as the entry point for the application.");
+  console.log("It initializes the user information and checks if the user is an adult.");
+  console.log("User Info:", getUserInfo());
+  console.log("Is Adult:", isAdult());
+  console.log("Movie Recommendation:", movieRecommendation());
+}
