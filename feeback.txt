@@ -1,0 +1,198 @@
+### **Overall Score: 25/100**
+
+### **1. Core Java Knowledge — 4/5**
+
+You demonstrated a basic understanding of Core Java fundamentals, including classes, objects, and commonly used object-oriented concepts.
+
+You should continue strengthening your understanding of Java 8 features, including lambda expressions, functional interfaces, streams, Optional, default methods in interfaces, and method references. Study how these features are used in backend applications and when they provide better readability or performance.
+
+Revise key object-oriented concepts such as abstraction, encapsulation, inheritance, polymorphism, and interface implementation. Practise distinguishing between compile-time and runtime polymorphism using practical examples.
+
+Strengthen your knowledge of collections, including ArrayList, LinkedList, HashMap, HashSet, and ConcurrentHashMap. Understand when to use each implementation, how hash-based collections work, and how to handle concurrent access.
+
+Also revise Comparable and Comparator, equals and hashCode, exception handling, generics, immutability, String handling, and common Java APIs. These fundamentals are essential for backend development and coding interviews.
+
+### **2. JPA Entity Design — 3/5**
+
+You demonstrated a reasonable understanding of JPA relationship ownership and were able to identify important entity-mapping issues in the provided code.
+
+You correctly identified JOIN FETCH as an approach for reducing unnecessary queries and appeared to understand the concerns around cascading operations. However, you need to improve your understanding of CascadeType.REMOVE, orphanRemoval, and the specific differences between them.
+
+Revise relationship ownership, mappedBy, @JoinColumn, and when Hibernate creates join tables. Strengthen your understanding of how relationship mappings affect persisted database structures and entity lifecycle operations.
+
+You should also revise the default fetch strategies for JPA relationships, particularly LAZY fetching for @OneToMany and @ManyToMany. Practise relationship-based entity designs using scenarios such as Order and OrderItem, and explain when cascading and orphan removal are appropriate.
+
+Additionally, practise writing valid JPQL and SQL queries using correct syntax, aliases, entity relationships, and property paths.
+
+### **3. Transactions, Persistence Context & Concurrency — 4/10**
+
+You demonstrated some understanding of basic transaction management concepts. However, your understanding of Spring transaction internals, transaction propagation, and concurrency control needs significant improvement.
+
+You need to strengthen your understanding of how @Transactional works internally through Spring AOP proxies, transaction interceptors, and transaction managers. You were not familiar with the role of PlatformTransactionManager and how Spring manages transaction boundaries.
+
+Revise transaction propagation levels, particularly REQUIRED and REQUIRES_NEW. Understand how REQUIRES_NEW creates an independent transaction, how it behaves when the outer transaction fails, and how it should be used for audit records or independent operations.
+
+Also revise Spring's default rollback behaviour for checked and unchecked exceptions, and understand when rollbackFor is required. Study rollback rules and transaction manager configuration when an application interacts with multiple databases.
+
+Revise the persistence context and Hibernate session management. In particular, understand LazyInitializationException, why it occurs, and how lazy-loaded relationships behave outside an active Hibernate session.
+
+Another important gap was concurrency control. You could not identify optimistic and pessimistic locking approaches for handling concurrent database modifications. Study version-based conflict detection using @Version, database-level locking, SELECT FOR UPDATE, and atomic updates.
+
+Practise real-world scenarios such as two customers simultaneously attempting to purchase the last available unit of a product. Understand how locking mechanisms and atomic database updates help maintain data consistency.
+
+### **4. Spring MVC, Validation & Exception Handling — 1/10**
+
+Your understanding of Spring MVC request handling, Bean Validation, and exception management needs significant improvement.
+
+Start by revising the complete HTTP request lifecycle in Spring MVC. Understand how an incoming request travels through the servlet container, filters, DispatcherServlet, HandlerMapping, HandlerAdapter, and Controller before generating an HTTP response.
+
+Focus on Bean Validation implementation details, particularly @Valid. Understand how it validates request-body DTOs, how nested objects are validated using @Valid, and how validation errors are handled in Spring Boot.
+
+Strengthen your understanding of method-level validation, path variables, custom constraint annotations, and ConstraintValidator. Practise implementing validation logic for business rules such as preventing duplicate product IDs within an order.
+
+You should also revise global exception handling using @ControllerAdvice and @RestControllerAdvice. Understand @ExceptionHandler, custom exception classes, and how HTTP responses are generated consistently across REST APIs.
+
+An important area to revise is exception handling inside servlet filters. Understand why exceptions occurring inside OncePerRequestFilter, before the request reaches the DispatcherServlet, are not automatically handled by @RestControllerAdvice. Study how filter-level exceptions can be handled directly or delegated to Spring Security's exception-resolution mechanisms.
+
+### **5. Spring Security & JWT Authentication and Authorization — 1/10**
+
+Your understanding of implementing authentication and authorization using Spring Security and JWT needs significant improvement.
+
+Start by studying the complete Spring Security authentication flow. Understand how AuthenticationManager, AuthenticationProvider, DaoAuthenticationProvider, UserDetailsService, and PasswordEncoder work together during login.
+
+Revise JWT-based authentication, including token generation, signature validation, expiration, refresh-token rotation, and token revocation. Understand how a custom OncePerRequestFilter validates JWTs and populates SecurityContextHolder.
+
+Study the correct positioning of authentication filters in the Spring Security filter chain and the behaviour of SecurityContextHolder across a request.
+
+Strengthen your understanding of method-level authorization using @PreAuthorize, @PostAuthorize, @Secured, and @RolesAllowed. Also revise resource-level authorization and how trusted identity information can be propagated between microservices.
+
+Understand authenticated identity propagation through API gateways and downstream services. Study HandlerInterceptor, request context propagation, and Java ThreadLocal, including its usage and cleanup requirements.
+
+Additionally, revise the complete Google OAuth 2.0 flow, including redirects, authorization codes, token exchange, access tokens, ID tokens, and how the application establishes an authenticated user session.
+
+### **6. Microservice Resilience — 1/10**
+
+Your overall understanding of production-level microservice resilience needs significant improvement.
+
+You should start by understanding how cascading failures occur when a downstream service becomes slow or unavailable. Learn how blocked threads, request accumulation, exhausted connection pools, and thread-pool saturation can affect unrelated operations within the application.
+
+Learn the purpose and implementation of Circuit Breaker, Retry, Fallback, Timeout, and Bulkhead patterns. Understand when retries are appropriate and how uncontrolled retries can overload an already failing service. Practise configuring retry limits, exponential backoff, and jitter.
+
+For Bulkhead, understand how resources are isolated for different operations within a service. For example, payment-related requests should not consume all threads or connections required by unrelated order APIs.
+
+Study timeout configuration and ensure you understand that making operations asynchronous does not automatically solve downstream latency or resource-exhaustion problems.
+
+You should practise the following production scenarios:
+
+- An Order Service calls Payment Service, but Payment Service takes 20–30 seconds to respond. How would you analyse and handle this situation?
+- Payment Service starts failing repeatedly. How would you prevent these failures from affecting Order Service?
+- Under high traffic, Payment Service becomes overloaded because multiple requests are being retried. How should retry, timeout, and bulkhead settings interact?
+- Payment Service becomes unavailable while a customer is placing an order. How should the application handle the business operation and communicate the failure?
+- Payment Service is slow and consuming most of the available resources in Order Service. How would you isolate this traffic from other Order APIs?
+- Multiple downstream services have different response times and availability requirements. How would you configure resilience independently for each dependency?
+
+Focus on identifying the actual failure mechanism before proposing a resilience pattern. You should be able to explain how multiple patterns work together to protect the application under real production conditions.
+
+### **7. Idempotency — 3/5**
+
+You demonstrated a good understanding of idempotency and correctly explained the use of idempotency keys to identify repeated requests and avoid duplicate processing.
+
+To strengthen your understanding of idempotency, focus on its complete implementation. Study where idempotency information should be stored, how repeated requests are coordinated, and how concurrent duplicate requests can be handled safely.
+
+Understand how idempotency records are persisted, how request fingerprints can be compared, and how cached or previously stored responses should be returned to repeated requests.
+
+You should also understand system behaviour when the caching component becomes unavailable, when the payment operation fails midway through processing, and how to ensure consistent outcomes across retries.
+
+### **8. Saga Pattern — 3/5**
+
+You demonstrated a good understanding of the Saga pattern and recognised its role in coordinating distributed business operations.
+
+To strengthen your understanding, identify and explain the distributed transaction problem before proposing the Saga pattern. Study when choreography is preferable to orchestration and understand the trade-offs of both approaches.
+
+Revise orchestrator crash recovery, workflow state persistence, compensating transactions, and retry and ordering requirements. Understand how the system can resume or compensate a long-running workflow after partial failure.
+
+Additionally, revise two-phase commit (2PC), its limitations in distributed microservice architectures, and why Saga is often preferred for long-running business workflows.
+
+### **9. Outbox Pattern, Kafka & Distributed Consistency — 0/10**
+
+You should strengthen your understanding of why the Transactional Outbox pattern is required and how it helps maintain consistency between database operations and event publishing in distributed systems.
+
+Study the complete Outbox workflow, including how business data and outbox records are saved within the same database transaction and how a separate publisher process delivers events to Kafka.
+
+Understand why database transactions alone cannot guarantee event publication and why publishing directly to Kafka before the database transaction completes can create inconsistent state.
+
+Focus on duplicate event publishing, producer retries, consumer crashes, replay behaviour, and recovery after application restarts. Understand that the Outbox pattern does not automatically guarantee exactly-once event processing.
+
+Study Kafka producer idempotence and how it differs from consumer-side idempotency. Also understand how database unique constraints or application-level deduplication can prevent duplicate processing.
+
+Revise Kafka key-based partitioning and ordering. Explain how related events should be published to the same partition and how ordering can be preserved for events belonging to the same business entity.
+
+For applications running across multiple Pods, understand duplicate scheduler execution and why distributed locking, such as ShedLock, may be required to coordinate scheduled Outbox publishing.
+
+### **10. Concurrency, Dynamic Scheduling, @Async & Virtual Threads — 2/10**
+
+Your understanding of Java concurrency and asynchronous task execution needs significant improvement.
+
+You should strengthen your knowledge of threads, ExecutorService, ThreadPoolExecutor, CompletableFuture, thread creation, task queues, worker threads, and thread-pool configuration.
+
+For @Async, learn how Spring executes asynchronous methods, how proxy execution works, how the default executor is selected, and how custom executors can be configured. Understand exception handling and return values for asynchronous methods.
+
+Revise dynamic scheduling and practise scenarios involving delayed tasks, modifying execution times, cancellation, and large numbers of scheduled operations.
+
+Study batching and backpressure as approaches to controlling concurrent workload execution. Understand how concurrency limits must consider available application resources, database capacity, downstream API limits, and workload type.
+
+Finally, revise Java 21 virtual threads, their benefits for I/O-bound workloads, and their limitations. Understand that creating many virtual threads does not automatically improve performance when downstream services or databases have restricted capacity.
+
+### **11. JPA Query Optimization: Indexing, Projection & JPQL — 2/10**
+
+Your understanding of JPA query optimisation and database performance needs improvement.
+
+Learn interface-based and DTO projections, their differences, and how Spring Data JPA can retrieve only the fields required by an API.
+
+Revise JPQL syntax and understand how to use projections, joins, fetch joins, pagination, and repository query methods effectively. Practise avoiding unnecessary entity loading and selecting efficient query approaches based on API requirements.
+
+Study database indexing, composite-index column order, index selectivity, and write-side costs. Learn how to verify query plans and index usage using EXPLAIN ANALYZE.
+
+Understand the trade-offs of caching and indexing, and practise choosing database optimisations based on actual query behaviour and application access patterns.
+
+### **12. Production Deployment & Monitoring — 0/5**
+
+Your understanding of production deployment and monitoring needs significant improvement.
+
+You should focus on learning Kubernetes fundamentals and understanding how Spring Boot applications are deployed and managed in a Kubernetes environment.
+
+Study Pods, Deployments, Services, ConfigMaps, Secrets, Namespaces, resource limits, rolling updates, and deployment strategies such as blue-green and canary deployment.
+
+Revise readiness, liveness, and startup probes. Understand how Kubernetes determines whether a newly deployed Pod is ready to receive traffic and how Spring Boot Actuator health endpoints support this process.
+
+Strengthen your understanding of Prometheus, Grafana, application logs, metrics, API latency, error rates, CPU and memory usage, Pod health, and troubleshooting workflows.
+
+Practise deploying a Spring Boot application using Docker and Kubernetes and explain how to investigate a production incident from Pod health through application metrics and downstream dependencies.
+
+### **13. Spring Boot Fundamentals — 3/5**
+
+You demonstrated basic familiarity with Spring Boot concepts, including dependency injection, bean creation, circular dependencies, and the general disadvantages of microservice architectures.
+
+You should strengthen your understanding of bean scopes, particularly singleton scope and its relationship to thread safety. Revise prototype and request scopes and understand when to use them.
+
+Study the Maven build lifecycle, especially the purposes of mvn clean and mvn install. Understand how dependencies, compilation, tests, packaging, and installation are handled in a Maven build.
+
+Revise Spring conditional annotations such as @ConditionalOnClass, @ConditionalOnBean, and @ConditionalOnProperty. Understand how Spring Boot auto-configuration uses these conditions to register beans.
+
+Study approaches for resolving circular dependencies, including dependency restructuring, constructor design, and @Lazy. Understand where circular dependencies indicate a design problem rather than only a configuration issue.
+
+Revise Spring Boot auto-configuration, profile configuration, configuration properties, AOP, and application startup behaviour.
+
+You should also strengthen your understanding of gRPC and how it differs from REST-based communication. Study the trade-offs involving protocol format, schema, streaming, tooling, browser support, and backward compatibility.
+
+Finally, revise distributed-system challenges commonly introduced by microservices, including network failures, partial failures, distributed transactions, deployment complexity, data consistency, monitoring, and operational overhead.
+
+### **Overall Assessment**
+
+Your overall score of **25/100** indicates significant gaps in backend development fundamentals and practical implementation knowledge.
+
+The evaluation highlights improvement areas across JPA entity design, Spring transaction management, Spring MVC, Spring Security, microservice resilience, Kafka, distributed consistency, concurrency, database optimisation, and Kubernetes.
+
+Your immediate priorities should be Core Java, Spring transaction internals, Spring MVC validation, microservice resilience, and Java concurrency. Strengthen both conceptual understanding and hands-on implementation skills by building small applications and production-oriented scenarios.
+
+Start with the fundamentals, practise framework internals, and improve your ability to explain the problem, proposed solution, implementation, trade-offs, and failure scenarios.

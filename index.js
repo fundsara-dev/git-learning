@@ -15,6 +15,6 @@ function isAdult() {
 }
 
 function newFn() {
-  console.log("This is a new function.");
+  console.log("This is a new function with enhanceed capabilities.");
 }
 
