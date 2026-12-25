@@ -26,3 +26,4 @@ function movieRecommendation() {
   } else {
     return "You can explore a wide range of genres, including action, comedy, and documentaries.";
   }
+}
