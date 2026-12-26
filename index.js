@@ -54,5 +54,7 @@ function sendNotification() {
 
 function calculateAOI(){
   // Placeholder for the AOI calculation logic
-  
+  let aoi = 0; // Replace with actual calculation
+  console.log("Calculated AOI:", aoi);
+  return aoi;
 }
