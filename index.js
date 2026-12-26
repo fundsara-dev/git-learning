@@ -44,4 +44,5 @@ function mainBranchFunction() {
 function addTheAuditLog() {
   console.log("Audit log added for tracking user actions.");
   console.log("This helps in monitoring and improving user experience.");
+  console.log("Audit log functionality is now integrated into the application.");
 }
