@@ -46,3 +46,13 @@ function addTheAuditLog() {
   console.log("This helps in monitoring and improving user experience.");
   console.log("Audit log functionality is now integrated into the application.");
 }
+
+function sendNotification() {
+  console.log("Notification sent to the user.");
+  console.log("This keeps the user informed about important updates and events.");
+}
+
+function calculateAOI(){
+  // Placeholder for the AOI calculation logic
+  
+}
