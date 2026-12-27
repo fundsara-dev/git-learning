@@ -8,3 +8,10 @@ function predictMF() {
     console.log("MF Prediction:", mfPrediction);
     return mfPrediction;
 }
+
+function predictAOI() {
+    // Placeholder for the AOI prediction logic
+    let aoiPrediction = "AOI Prediction Result"; // Replace with actual prediction logic
+    console.log("AOI Prediction:", aoiPrediction);
+    return aoiPrediction;
+}
