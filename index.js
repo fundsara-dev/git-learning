@@ -58,3 +58,7 @@ function calculateAOI(){
   console.log("Calculated AOI:", aoi);
   return aoi;
 }
+
+function happy(){
+  console.log("This function is designed to bring happiness and positivity.");
+}
